@@ -1,0 +1,141 @@
+:root {
+  --accent: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 60%, #020617 100%);
+  color: #f1f5f9;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  letter-spacing: 0.02em;
+  color: #e2e8f0;
+}
+
+.clock-face-wrap {
+  width: min(80vw, 60vh, 420px);
+}
+
+.clock-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.clock-svg .face {
+  fill: #f8fafc;
+  stroke: #cbd5e1;
+  stroke-width: 1;
+}
+
+.tick {
+  stroke: #1e293b;
+}
+.tick--hour {
+  stroke-width: 2.2;
+}
+.tick--minute {
+  stroke-width: 1;
+  stroke: #94a3b8;
+}
+
+.numeral {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #1e293b;
+  text-anchor: middle;
+}
+
+.hand {
+  stroke-linecap: round;
+}
+.hand--hour {
+  stroke: #0f172a;
+  stroke-width: 5;
+}
+.hand--minute {
+  stroke: #0f172a;
+  stroke-width: 3.5;
+}
+.hand--second {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.hub {
+  fill: #0f172a;
+}
+
+.digital {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #334155;
+  color: #cbd5e1;
+}
+.badge--running {
+  background: #14532d;
+  color: #4ade80;
+}
+.badge--paused {
+  background: #713f12;
+  color: #fde047;
+}
+.badge--stopped {
+  background: #334155;
+  color: #cbd5e1;
+}
+.badge--finished {
+  background: #1e3a8a;
+  color: #93c5fd;
+}
+
+.message {
+  max-width: 32rem;
+  padding: 0.75rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.25rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

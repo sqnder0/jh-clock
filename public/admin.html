@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clock Admin</title>
+<link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <h1>Clock Admin</h1>
+    <a class="link" href="/" target="_blank">Open clock page &rarr;</a>
+  </div>
+
+  <div class="card">
+    <div class="live-row">
+      <div>
+        <span class="live-label">Status</span>
+        <span id="live-status" class="badge badge--stopped">stopped</span>
+      </div>
+      <div>
+        <span class="live-label">Virtual time</span>
+        <span id="live-virtual" class="mono">--:--:--</span>
+      </div>
+      <div>
+        <span class="live-label">Elapsed / Duration</span>
+        <span id="live-elapsed" class="mono">0:00 / 0:00</span>
+      </div>
+    </div>
+    <div class="progress"><div id="progress-bar" class="progress__bar"></div></div>
+
+    <div class="controls">
+      <button id="btn-start" class="btn btn--primary" type="button">Start</button>
+      <button id="btn-resume" class="btn btn--primary" type="button">Resume</button>
+      <button id="btn-pause" class="btn" type="button">Pause</button>
+      <button id="btn-restart" class="btn" type="button">Restart</button>
+      <button id="btn-stop" class="btn btn--danger" type="button">Stop</button>
+    </div>
+  </div>
+
+  <form id="settings-form" class="card">
+    <h2 class="card__title">Schedule</h2>
+    <div class="form-grid">
+      <label class="field">
+        Start time
+        <input type="time" id="startTime" name="startTime" required />
+      </label>
+      <label class="field">
+        End time
+        <input type="time" id="endTime" name="endTime" required />
+      </label>
+      <label class="field">
+        Duration (mm:ss or hh:mm:ss)
+        <input type="text" id="duration" name="duration" placeholder="20:00" required />
+      </label>
+      <label class="field field--checkbox">
+        <input type="checkbox" id="loop" name="loop" />
+        Loop when finished
+      </label>
+
+      <label class="field field--wide">
+        Actual amount passed (mm:ss or hh:mm:ss)
+        <input type="text" id="elapsed" name="elapsed" placeholder="0:00" />
+      </label>
+      <input type="range" id="elapsed-slider" class="slider" min="0" max="1000" value="0" />
+
+      <h2 class="card__title">Message</h2>
+      <label class="field field--checkbox">
+        <input type="checkbox" id="messageEnabled" name="messageEnabled" />
+        Show message under clock
+      </label>
+      <label class="field field--wide">
+        Message text
+        <textarea id="messageText" name="messageText" rows="2"></textarea>
+      </label>
+
+      <h2 class="card__title">Display</h2>
+      <label class="field">
+        Title
+        <input type="text" id="displayTitle" name="displayTitle" maxlength="200" />
+      </label>
+      <label class="field">
+        Accent color
+        <input type="color" id="accentColor" name="accentColor" />
+      </label>
+      <label class="field field--checkbox">
+        <input type="checkbox" id="hour24" name="hour24" />
+        24-hour digital format
+      </label>
+      <label class="field field--checkbox">
+        <input type="checkbox" id="showSeconds" name="showSeconds" />
+        Show seconds
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">Save settings</button>
+        <span id="save-status" class="save-status"></span>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/clock-math.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
