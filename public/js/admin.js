@@ -21,10 +21,10 @@
     elapsedSlider: document.getElementById("elapsed-slider"),
     messageEnabled: document.getElementById("messageEnabled"),
     messageText: document.getElementById("messageText"),
-    displayTitle: document.getElementById("displayTitle"),
     accentColor: document.getElementById("accentColor"),
-    hour24: document.getElementById("hour24"),
     showSeconds: document.getElementById("showSeconds"),
+    showAnalog: document.getElementById("showAnalog"),
+    showDigital: document.getElementById("showDigital"),
     saveStatus: document.getElementById("save-status"),
   };
 
@@ -55,10 +55,10 @@
     el.loop.checked = Boolean(s.loop);
     el.messageEnabled.checked = Boolean(s.message.enabled);
     el.messageText.value = s.message.text || "";
-    el.displayTitle.value = s.display.title || "";
     el.accentColor.value = s.display.accentColor || "#2563eb";
-    el.hour24.checked = Boolean(s.display.hour24);
     el.showSeconds.checked = Boolean(s.display.showSeconds);
+    el.showAnalog.checked = Boolean(s.display.showAnalog);
+    el.showDigital.checked = Boolean(s.display.showDigital);
     el.elapsedSlider.max = String(Math.max(1, Math.round(s.durationSeconds)));
   }
 
@@ -79,7 +79,6 @@
       el.liveStatus.textContent = state.status;
       el.liveStatus.className = `badge badge--${state.status}`;
       el.liveVirtual.textContent = formatDigital(virtualSeconds, {
-        hour24: state.display.hour24,
         showSeconds: true,
       });
       el.liveElapsed.textContent = `${formatDuration(elapsed)} / ${formatDuration(state.durationSeconds)}`;
@@ -108,7 +107,7 @@
   el.btnStop.addEventListener("click", () => callControl("stop"));
 
   [el.startTime, el.endTime, el.duration, el.loop, el.messageEnabled, el.messageText,
-   el.displayTitle, el.accentColor, el.hour24, el.showSeconds].forEach((input) => {
+   el.accentColor, el.showSeconds, el.showAnalog, el.showDigital].forEach((input) => {
     input.addEventListener("focus", () => { editingForm = true; });
     input.addEventListener("blur", () => { editingForm = false; });
   });
@@ -145,10 +144,10 @@
         text: el.messageText.value,
       },
       display: {
-        title: el.displayTitle.value,
         accentColor: el.accentColor.value,
-        hour24: el.hour24.checked,
         showSeconds: el.showSeconds.checked,
+        showAnalog: el.showAnalog.checked,
+        showDigital: el.showDigital.checked,
       },
     };
 

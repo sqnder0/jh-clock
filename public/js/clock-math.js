@@ -28,8 +28,12 @@
   }
 
   function computeElapsedSeconds(state, serverClock) {
-    if (state.status === "running" && state.startedAt) {
-      const delta = (serverClock.now() - state.startedAt) / 1000;
+    // state.elapsedSeconds is already resolved as of state.serverTime (the
+    // server computes it before sending the snapshot), so we only need to
+    // extrapolate forward from that snapshot moment — not from startedAt,
+    // which would double-count the time already baked into elapsedSeconds.
+    if (state.status === "running") {
+      const delta = (serverClock.now() - state.serverTime) / 1000;
       return clamp(state.elapsedSeconds + delta, 0, state.durationSeconds);
     }
     return clamp(state.elapsedSeconds, 0, state.durationSeconds);
@@ -45,26 +49,19 @@
 
   function formatDigital(virtualSeconds, opts) {
     opts = opts || {};
-    const hour24 = Boolean(opts.hour24);
     const showSeconds = opts.showSeconds !== false;
 
+    // Always 24-hour ("military") format.
     let total = Math.floor(((virtualSeconds % 86400) + 86400) % 86400);
-    let h = Math.floor(total / 3600);
+    const h = Math.floor(total / 3600);
     const m = Math.floor((total % 3600) / 60);
     const s = Math.floor(total % 60);
 
-    let suffix = "";
-    if (!hour24) {
-      suffix = h >= 12 ? " PM" : " AM";
-      h = h % 12;
-      if (h === 0) h = 12;
-    }
-
-    const hh = hour24 ? String(h).padStart(2, "0") : String(h);
+    const hh = String(h).padStart(2, "0");
     const mm = String(m).padStart(2, "0");
     const ss = String(s).padStart(2, "0");
 
-    return showSeconds ? `${hh}:${mm}:${ss}${suffix}` : `${hh}:${mm}${suffix}`;
+    return showSeconds ? `${hh}:${mm}:${ss}` : `${hh}:${mm}`;
   }
 
   function formatDuration(totalSeconds) {

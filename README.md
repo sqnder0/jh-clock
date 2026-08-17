@@ -29,8 +29,10 @@ anything.
   paused), Pause, Restart (jump back to the beginning and keep running), and
   Stop (reset to the beginning and halt).
 - **Message**: enable/disable and edit the text shown under the clock.
-- **Display**: clock title, accent color, 12h/24h digital format, and
-  show/hide the seconds hand & seconds digits.
+- **Display**: accent color, show/hide the seconds hand & seconds digits, and
+  independently toggle the analog and digital clock on or off (at least one
+  must stay visible). The digital readout always uses 24-hour ("military")
+  time.
 
 All of this is broadcast live over Socket.IO, so the clock page (and any
 other open admin tabs) update within a fraction of a second of a change,

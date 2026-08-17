@@ -18,10 +18,10 @@ const DEFAULT_STATE = {
     text: "",
   },
   display: {
-    title: "Clock",
     accentColor: "#2563eb",
-    hour24: false,
     showSeconds: true,
+    showAnalog: true,
+    showDigital: true,
   },
 };
 
@@ -222,13 +222,16 @@ class ClockStore extends EventEmitter {
     if (partial.display !== undefined) {
       const d = partial.display;
       const nextDisplay = { ...this.state.display };
-      if (d.title !== undefined) nextDisplay.title = String(d.title).slice(0, 200);
       if (d.accentColor !== undefined) {
         if (isValidHexColor(d.accentColor)) nextDisplay.accentColor = d.accentColor;
         else errors.push("Invalid accentColor");
       }
-      if (d.hour24 !== undefined) nextDisplay.hour24 = Boolean(d.hour24);
       if (d.showSeconds !== undefined) nextDisplay.showSeconds = Boolean(d.showSeconds);
+      if (d.showAnalog !== undefined) nextDisplay.showAnalog = Boolean(d.showAnalog);
+      if (d.showDigital !== undefined) nextDisplay.showDigital = Boolean(d.showDigital);
+      if (!nextDisplay.showAnalog && !nextDisplay.showDigital) {
+        errors.push("At least one of analog/digital clock must be shown");
+      }
       next.display = nextDisplay;
     }
 

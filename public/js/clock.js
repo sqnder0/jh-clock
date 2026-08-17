@@ -8,7 +8,7 @@
   const handMinute = document.getElementById("hand-minute");
   const handSecond = document.getElementById("hand-second");
   const digitalEl = document.getElementById("digital");
-  const titleEl = document.getElementById("title");
+  const clockFaceWrap = document.getElementById("clock-face-wrap");
   const badgeEl = document.getElementById("status-badge");
   const messageEl = document.getElementById("message");
 
@@ -53,10 +53,10 @@
 
   function applyDisplay() {
     if (!state) return;
-    titleEl.textContent = state.display.title || "Clock";
-    document.title = state.display.title || "Clock";
     svg.style.setProperty("--accent", state.display.accentColor || "#2563eb");
     handSecond.style.display = state.display.showSeconds ? "" : "none";
+    clockFaceWrap.hidden = !state.display.showAnalog;
+    digitalEl.hidden = !state.display.showDigital;
 
     if (state.message.enabled && state.message.text) {
       messageEl.textContent = state.message.text;
@@ -93,7 +93,6 @@
     handHour.setAttribute("transform", `rotate(${hourDeg} 100 100)`);
 
     digitalEl.textContent = formatDigital(virtualSeconds, {
-      hour24: state.display.hour24,
       showSeconds: state.display.showSeconds,
     });
 
